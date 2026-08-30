@@ -1,0 +1,35 @@
+.skills-marquee {
+  margin-top: 16px;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.skills-marquee__track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: skills-scroll 18s linear infinite;
+}
+
+.skills-marquee__track span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.skills-marquee:hover .skills-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

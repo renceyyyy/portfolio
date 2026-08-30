@@ -1,0 +1,36 @@
+/* Clean page layout — add your own styles per page as needed */
+.section {
+  padding: 64px 32px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 48px 20px;
+  }
+}
+
+.section h1 {
+  margin: 0 0 12px;
+}
+
+.section p {
+  max-width: 640px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.footer {
+  padding: 24px 32px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+}
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 20px;
+  }
+}
