@@ -71,4 +71,23 @@ export const projects = [
     },
     featured: true,
   },
+  {
+    id: 5,
+    title: 'Tara Kape Café Management & Operations System',
+    description: 'Tara Kape Café Management and Operations System is a role-based web application designed to streamline the daily operations of Tara Kape. The system integrates point-of-sale transactions, order management, sales monitoring, staff management, menu management, inventory monitoring, supplier management, and purchasing processes into a centralized platform',
+    images: [
+      '/projects/kape.png',
+      '/projects/kape1.png',
+      '/projects/kape2.png',
+    ],
+    image: '/projects/kape.png',
+    tags: ['Laravel', 'Blade', 'Role-based', 'Inventory', 'POS'],
+    links: {
+      live: '',
+      github: 'https://github.com/renceyyyy',
+    },
+    featured: true,
+  },
+  
+  
 ]
