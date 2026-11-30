@@ -1,0 +1,73 @@
+.timing__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.timing__bar strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.timing__track {
+  position: relative;
+  height: 44px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.timing__target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 42%;
+  width: 16%;
+  border-right: 1px solid var(--border-2);
+  border-left: 1px solid var(--border-2);
+  background: var(--hover);
+}
+
+.timing__marker {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 8%, transparent);
+  transform: translateX(-50%);
+}
+
+.timing__feedback {
+  min-height: 18px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--text-3);
+}
+
+.timing__button {
+  margin-top: 4px;
+}
+
+.timing__key {
+  margin-left: 2px;
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--solid-text) 30%, transparent);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}

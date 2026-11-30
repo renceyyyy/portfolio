@@ -7,7 +7,9 @@ export default function Skills({ items }) {
   return (
     <ul className="skills" aria-label="Tools and technologies">
       {list.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item} data-stagger>
+          {item}
+        </li>
       ))}
     </ul>
   )

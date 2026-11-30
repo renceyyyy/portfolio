@@ -52,6 +52,10 @@
   transform: scale(1.035);
 }
 
+.project__media:active img {
+  transform: scale(1.01);
+}
+
 .project__hint {
   position: absolute;
   right: 8px;

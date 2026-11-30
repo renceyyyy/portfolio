@@ -8,7 +8,7 @@ export default function Projects() {
   const openLightbox = (project, index = 0) => {
     const images = project.images?.length ? project.images : project.image ? [project.image] : []
     if (!images.length) return
-    setLightbox({ images, index, title: project.title })
+    setLightbox({ images, index, title: project.title, dir: 0 })
   }
 
   const closeLightbox = () => setLightbox(null)
@@ -16,11 +16,16 @@ export default function Projects() {
   const prev = () =>
     setLightbox((lb) => ({
       ...lb,
+      dir: -1,
       index: (lb.index - 1 + lb.images.length) % lb.images.length,
     }))
 
   const next = () =>
-    setLightbox((lb) => ({ ...lb, index: (lb.index + 1) % lb.images.length }))
+    setLightbox((lb) => ({
+      ...lb,
+      dir: 1,
+      index: (lb.index + 1) % lb.images.length,
+    }))
 
   useEffect(() => {
     const onKey = (e) => {
@@ -35,10 +40,12 @@ export default function Projects() {
 
   return (
     <section className="page container">
-      <header className="page-head">
-        <p className="eyebrow">Work</p>
-        <h1>Projects</h1>
-        <p>
+      <header className="page-head" data-reveal>
+        <p className="eyebrow" data-stagger>
+          Work
+        </p>
+        <h1 data-stagger>Projects</h1>
+        <p data-stagger>
           A selection of systems and sites I&apos;ve built while learning Laravel, PHP, and modern
           web development. Open any screenshot for a closer look.
         </p>
@@ -65,7 +72,7 @@ export default function Projects() {
                 disabled={!images.length}
               >
                 {project.image ? (
-                  <img src={project.image} alt="" loading="lazy" />
+                  <img src={project.image} alt="" loading="lazy" decoding="async" />
                 ) : (
                   <span className="project__placeholder">{project.title}</span>
                 )}
@@ -86,7 +93,9 @@ export default function Projects() {
 
                 <ul className="project__tags">
                   {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
+                    <li key={tag} data-stagger>
+                      {tag}
+                    </li>
                   ))}
                 </ul>
 
@@ -127,9 +136,11 @@ export default function Projects() {
               ×
             </button>
             <img
+              key={`${lightbox.images[lightbox.index]}-${lightbox.index}`}
               className="lightbox__img"
               src={lightbox.images[lightbox.index]}
               alt={`${lightbox.title} ${lightbox.index + 1}`}
+              style={{ '--slide-dir': lightbox.dir }}
             />
             <div className="lightbox__bar">
               <button className="lightbox__nav" onClick={prev} aria-label="Previous image">
@@ -141,6 +152,7 @@ export default function Projects() {
               <button className="lightbox__nav" onClick={next} aria-label="Next image">
                 ›
               </button>
+              <span className="lightbox__hint">← → navigate · Esc close</span>
             </div>
             <div className="lightbox__thumbs">
               {lightbox.images.map((src, i) => (

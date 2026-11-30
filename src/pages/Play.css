@@ -1,0 +1,38 @@
+.play__games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.game-card__head h2 {
+  margin: 8px 0 6px;
+  font-size: 17px;
+}
+
+.game-card__head p {
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.game-card .memory,
+.game-card .timing {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .play__games {
+    grid-template-columns: 1fr;
+  }
+}
