@@ -1,18 +1,16 @@
-// Edit this list to change your skills marquee
-// Add or remove strings, they will auto-duplicate for the infinite scroll
+// Edit this list to change the toolkit shown on the home page.
 
 export const skills = [
   'HTML',
   'CSS',
-  'PHP',
   'JavaScript',
   'React',
   'Vite',
+  'PHP',
+  'Laravel',
+  'MySQL',
+  'Python',
   'Git',
   'GitHub',
-  'Laravel',
-  'Python',
-  'SQL',
-  'Python',
   'Bootstrap',
 ]

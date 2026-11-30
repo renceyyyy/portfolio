@@ -6,42 +6,49 @@ export default function Certificates() {
   const [lightbox, setLightbox] = useState(null) // { src, title }
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setLightbox(null) }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null)
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
   return (
-    <section className="certs-page">
-      <div className="certs-header">
+    <section className="page container">
+      <header className="page-head">
+        <p className="eyebrow">Learning</p>
         <h1>Certificates</h1>
         <p>
-          A collection of my completed courses, certifications, and achievements that showcase my continuous learning and professional growth.
+          Courses and certifications I&apos;ve completed along the way — a record of the things
+          I&apos;ve been studying in networking, security, and software.
         </p>
-      </div>
+      </header>
 
       <div className="certs-grid">
-        {certificates.map((c) => (
-          <article key={c.id} className="cert-card">
-            <button className="cert-card__media" onClick={() => c.image && setLightbox({ src: c.image, title: c.title })} aria-label={`View ${c.title}`}>
-              {c.image ? (
-                <img src={c.image} alt={c.title} loading="lazy" />
+        {certificates.map((cert, index) => (
+          <article
+            key={cert.id}
+            className="cert"
+            data-reveal
+            style={{ '--delay': index }}
+          >
+            <button
+              type="button"
+              className="cert__media"
+              onClick={() => cert.image && setLightbox({ src: cert.image, title: cert.title })}
+              aria-label={`View ${cert.title}`}
+              disabled={!cert.image}
+            >
+              {cert.image ? (
+                <img src={cert.image} alt="" loading="lazy" />
               ) : (
-                <div className="cert-card__placeholder">No image — add to /certificates/</div>
+                <span className="cert__placeholder">No image yet</span>
               )}
             </button>
 
-            <div className="cert-card__body">
-              <h3 className="cert-card__title">{c.title}</h3>
-              <span className="cert-card__meta">{c.date}</span>
-              <div className="cert-card__tags">
-                {c.tags.map((t) => (
-                  <span key={t} className="cert-card__tag">{t}</span>
-                ))}
-              </div>
-              <button className="cert-card__view" onClick={() => c.image && setLightbox({ src: c.image, title: c.title })} disabled={!c.image}>
-                {c.image ? 'View Certificate' : 'No image yet'}
-              </button>
+            <div className="cert__body">
+              <h2 className="cert__title">{cert.title}</h2>
+              {cert.date && <p className="cert__meta">{cert.date}</p>}
             </div>
           </article>
         ))}
@@ -49,10 +56,12 @@ export default function Certificates() {
 
       {lightbox && (
         <div className="lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
-          <div className="lightbox__inner" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 900 }}>
-            <button className="lightbox__close" onClick={() => setLightbox(null)} aria-label="Close">×</button>
-            <img className="lightbox__img" src={lightbox.src} alt={lightbox.title} style={{ maxHeight: '80vh' }} />
-            <div className="lightbox__bar" style={{ justifyContent: 'center' }}>
+          <div className="lightbox__inner" onClick={(e) => e.stopPropagation()}>
+            <button className="lightbox__close" onClick={() => setLightbox(null)} aria-label="Close">
+              ×
+            </button>
+            <img className="lightbox__img" src={lightbox.src} alt={lightbox.title} />
+            <div className="lightbox__bar">
               <span className="lightbox__counter">{lightbox.title}</span>
             </div>
           </div>

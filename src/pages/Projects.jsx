@@ -4,14 +4,23 @@ import './Projects.css'
 
 export default function Projects() {
   const [lightbox, setLightbox] = useState(null) // { images, index, title }
+
   const openLightbox = (project, index = 0) => {
-    const images = project.images?.length ? project.images : (project.image ? [project.image] : [])
+    const images = project.images?.length ? project.images : project.image ? [project.image] : []
     if (!images.length) return
     setLightbox({ images, index, title: project.title })
   }
+
   const closeLightbox = () => setLightbox(null)
-  const prev = () => setLightbox((lb) => ({ ...lb, index: (lb.index - 1 + lb.images.length) % lb.images.length }))
-  const next = () => setLightbox((lb) => ({ ...lb, index: (lb.index + 1) % lb.images.length }))
+
+  const prev = () =>
+    setLightbox((lb) => ({
+      ...lb,
+      index: (lb.index - 1 + lb.images.length) % lb.images.length,
+    }))
+
+  const next = () =>
+    setLightbox((lb) => ({ ...lb, index: (lb.index + 1) % lb.images.length }))
 
   useEffect(() => {
     const onKey = (e) => {
@@ -25,62 +34,86 @@ export default function Projects() {
   }, [lightbox])
 
   return (
-    <section className="projects-page">
-      <div className="projects-header">
+    <section className="page container">
+      <header className="page-head">
+        <p className="eyebrow">Work</p>
         <h1>Projects</h1>
         <p>
-          A selection of things I&apos;ve built while learning Laravel, PHP, and modern web development — click any card for a closer look.
+          A selection of systems and sites I&apos;ve built while learning Laravel, PHP, and modern
+          web development. Open any screenshot for a closer look.
         </p>
-      </div>
+      </header>
 
-      <div className="projects-grid">
-        {projects.map((p) => {
-          const hasImages = p.images?.length || p.image
+      <div className="project-list">
+        {projects.map((project, index) => {
+          const images = project.images?.length ? project.images : project.image ? [project.image] : []
+          const hasLive = Boolean(project.links?.live)
+          const hasCode = Boolean(project.links?.github)
+
           return (
-            <article key={p.id} className="project-card">
+            <article
+              key={project.id}
+              className="project"
+              data-reveal
+              style={{ '--delay': index }}
+            >
               <button
                 type="button"
-                className="project-card__media"
-                onClick={() => openLightbox(p, 0)}
-                aria-label={`View ${p.title} screenshots`}
-                style={{ cursor: hasImages ? 'zoom-in' : 'default' }}
+                className="project__media"
+                onClick={() => openLightbox(project, 0)}
+                aria-label={`View ${project.title} screenshots`}
+                disabled={!images.length}
               >
-                {p.image ? (
-                  <img src={p.image} alt={p.title} loading="lazy" />
+                {project.image ? (
+                  <img src={project.image} alt="" loading="lazy" />
                 ) : (
-                  <div className="project-card__placeholder">{p.title} — add image</div>
+                  <span className="project__placeholder">{project.title}</span>
                 )}
-                {p.images?.length > 1 && <span className="project-card__count">{p.images.length} images • click to view</span>}
+                {images.length > 0 && (
+                  <span className="project__hint">
+                    {images.length > 1 ? `${images.length} images` : 'View'}
+                  </span>
+                )}
               </button>
 
-              <div className="project-card__body">
-                <h3 className="project-card__title">{p.title}</h3>
-                <p className="project-card__desc">{p.description}</p>
+              <div className="project__body">
+                <div className="project__head">
+                  <span className="project__index">{String(index + 1).padStart(2, '0')}</span>
+                  <h2 className="project__title">{project.title}</h2>
+                </div>
 
-                <div className="project-card__tags">
-                  {p.tags.map((t) => (
-                    <span key={t} className="project-card__tag">{t}</span>
+                <p className="project__desc">{project.description}</p>
+
+                <ul className="project__tags">
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="project-card__actions">
-                  <a
-                    href={p.links.live || '#'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`btn-project btn-project--live ${!p.links.live ? 'btn-project--disabled' : ''}`}
-                  >
-                    View Live
-                  </a>
-                  <a
-                    href={p.links.github || '#'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`btn-project btn-project--code ${!p.links.github ? 'btn-project--disabled' : ''}`}
-                  >
-                    Code
-                  </a>
-                </div>
+                {(hasLive || hasCode) && (
+                  <div className="project__links">
+                    {hasLive && (
+                      <a
+                        className="text-link"
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Live site <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {hasCode && (
+                      <a
+                        className="text-link"
+                        href={project.links.github}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Source <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           )
@@ -90,16 +123,33 @@ export default function Projects() {
       {lightbox && (
         <div className="lightbox" onClick={closeLightbox} role="dialog" aria-modal="true">
           <div className="lightbox__inner" onClick={(e) => e.stopPropagation()}>
-            <button className="lightbox__close" onClick={closeLightbox} aria-label="Close">×</button>
-            <img className="lightbox__img" src={lightbox.images[lightbox.index]} alt={`${lightbox.title} ${lightbox.index + 1}`} />
+            <button className="lightbox__close" onClick={closeLightbox} aria-label="Close">
+              ×
+            </button>
+            <img
+              className="lightbox__img"
+              src={lightbox.images[lightbox.index]}
+              alt={`${lightbox.title} ${lightbox.index + 1}`}
+            />
             <div className="lightbox__bar">
-              <button className="lightbox__nav" onClick={prev} aria-label="Previous">‹</button>
-              <span className="lightbox__counter">{lightbox.index + 1} / {lightbox.images.length} — {lightbox.title}</span>
-              <button className="lightbox__nav" onClick={next} aria-label="Next">›</button>
+              <button className="lightbox__nav" onClick={prev} aria-label="Previous image">
+                ‹
+              </button>
+              <span className="lightbox__counter">
+                {lightbox.index + 1} / {lightbox.images.length} — {lightbox.title}
+              </span>
+              <button className="lightbox__nav" onClick={next} aria-label="Next image">
+                ›
+              </button>
             </div>
             <div className="lightbox__thumbs">
               {lightbox.images.map((src, i) => (
-                <button key={src + i} className={`lightbox__thumb ${i === lightbox.index ? 'lightbox__thumb--active' : ''}`} onClick={() => setLightbox((lb) => ({ ...lb, index: i }))}>
+                <button
+                  key={src + i}
+                  className={`lightbox__thumb ${i === lightbox.index ? 'lightbox__thumb--active' : ''}`}
+                  onClick={() => setLightbox((lb) => ({ ...lb, index: i }))}
+                  aria-label={`Image ${i + 1}`}
+                >
                   <img src={src} alt="" />
                 </button>
               ))}
