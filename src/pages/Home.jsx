@@ -3,6 +3,8 @@ import { projects } from '../data/projects.js'
 import Skills from '../components/Skills/Skills.jsx'
 import './Home.css'
 
+const HERO_WORDS = 'Laurence James S. Balon'.split(' ')
+
 const CONTACT_DETAILS = [
   {
     label: 'Email',
@@ -49,8 +51,10 @@ export default function Home() {
                 LB
               </span>
               <img
-                src="/picture.jpg"
+                src="/picture.webp"
                 alt="Portrait of Laurence James Balon"
+                decoding="async"
+                fetchPriority="high"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'
                 }}
@@ -63,7 +67,12 @@ export default function Home() {
           </div>
 
           <h1 className="hero__title" data-reveal style={{ '--delay': 1 }}>
-            Laurence James S. Balon
+            {HERO_WORDS.map((word, index) => (
+              <span className="hero__word" key={`${word}-${index}`} data-stagger>
+                {word}
+                {index < HERO_WORDS.length - 1 ? '\u00a0' : ''}
+              </span>
+            ))}
           </h1>
 
           <p className="hero__lede" data-reveal style={{ '--delay': 2 }}>
@@ -118,7 +127,9 @@ export default function Home() {
               {selected.map((project) => (
                 <Link to="/projects" key={project.id} className="work">
                   <span className="work__thumb" aria-hidden="true">
-                    {project.image && <img src={project.image} alt="" loading="lazy" />}
+                    {project.image && (
+                      <img src={project.image} alt="" loading="lazy" decoding="async" />
+                    )}
                   </span>
                   <span className="work__main">
                     <span className="work__title">{project.title}</span>
@@ -154,7 +165,7 @@ export default function Home() {
 
                 if (!detail.href) {
                   return (
-                    <div key={detail.label} className="link-row link-row--static">
+                    <div key={detail.label} className="link-row link-row--static" data-stagger>
                       {content}
                     </div>
                   )
@@ -166,6 +177,7 @@ export default function Home() {
                   <a
                     key={detail.label}
                     className="link-row"
+                    data-stagger
                     href={detail.href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noreferrer' : undefined}

@@ -1,3 +1,14 @@
+/* Self-hosted variable font — no third-party render-blocking request. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============================================================
    Design tokens — warm neutral, monochrome, quiet
    ============================================================ */
@@ -20,10 +31,20 @@
   --danger: #b3261e;
   --shadow: 0 12px 32px rgba(20, 20, 19, 0.08);
 
+  /* Ambient background */
+  --ambient-1: rgba(122, 120, 110, 0.15);
+  --ambient-2: rgba(150, 142, 124, 0.12);
+  --ambient-3: rgba(108, 118, 128, 0.1);
+  --ambient-pointer: rgba(122, 120, 110, 0.07);
+  --ambient-line: rgba(20, 20, 19, 0.055);
+  --btn-sheen: rgba(255, 255, 255, 0.42);
+
   --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.16, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.24, 1);
   --dur: 180ms;
   --radius: 8px;
   --radius-lg: 14px;
@@ -51,6 +72,13 @@
   --green: #3ecf74;
   --danger: #ff8f82;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --ambient-1: rgba(126, 132, 148, 0.17);
+  --ambient-2: rgba(148, 136, 116, 0.11);
+  --ambient-3: rgba(86, 108, 132, 0.14);
+  --ambient-pointer: rgba(160, 166, 180, 0.06);
+  --ambient-line: rgba(255, 255, 255, 0.045);
+  --btn-sheen: rgba(255, 255, 255, 0.16);
 
   color-scheme: dark;
 }
@@ -99,6 +127,7 @@ h4 {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 p,
@@ -181,12 +210,15 @@ main {
    Buttons & links
    ============================================================ */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   height: 38px;
   padding: 0 16px;
+  overflow: hidden;
+  isolation: isolate;
   border: 1px solid transparent;
   border-radius: var(--radius);
   font-size: 14px;
@@ -198,11 +230,26 @@ main {
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
     color var(--dur) var(--ease),
-    transform 120ms var(--ease);
+    transform 220ms var(--ease-spring);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 22%, var(--btn-sheen) 50%, transparent 78%);
+  transform: translateX(-110%);
+  transition: transform 650ms var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(110%);
 }
 
 .btn:active {
-  transform: scale(0.975);
+  transform: scale(0.96);
 }
 
 .btn:disabled {
@@ -284,6 +331,21 @@ main {
   transform: none;
 }
 
+[data-stagger] {
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 480ms var(--ease),
+    transform 480ms var(--ease);
+  transition-delay: calc(var(--delay, 0) * 55ms);
+}
+
+.is-revealed [data-stagger],
+[data-stagger].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
 /* ============================================================
    Lightbox (shared by Projects & Certificates)
    ============================================================ */
@@ -321,6 +383,7 @@ main {
   max-height: 68vh;
   object-fit: contain;
   background: var(--bg);
+  animation: lb-img-in 380ms var(--ease-spring) both;
 }
 
 .lightbox__close {
@@ -361,10 +424,25 @@ main {
   flex: 1;
   font-family: var(--mono);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-2);
   text-align: center;
+}
+
+.lightbox__hint {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+@media (max-width: 560px) {
+  .lightbox__hint {
+    display: none;
+  }
 }
 
 .lightbox__nav {
@@ -382,12 +460,17 @@ main {
   cursor: pointer;
   transition:
     background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+    color var(--dur) var(--ease),
+    transform 200ms var(--ease-spring);
 }
 
 .lightbox__nav:hover {
   background: var(--hover);
   color: var(--text);
+}
+
+.lightbox__nav:active {
+  transform: scale(0.86);
 }
 
 .lightbox__thumbs {
@@ -443,6 +526,13 @@ main {
   }
 }
 
+@keyframes lb-img-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-dir, 0) * 20px)) scale(0.985);
+  }
+}
+
 /* ============================================================
    Motion preferences
    ============================================================ */
@@ -460,8 +550,13 @@ main {
     scroll-behavior: auto !important;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  [data-stagger] {
     opacity: 1;
     transform: none;
+  }
+
+  .btn::after {
+    display: none;
   }
 }

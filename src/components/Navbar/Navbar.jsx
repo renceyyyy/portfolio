@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: 'Projects', to: '/projects' },
   { label: 'Résumé', to: '/resume' },
   { label: 'Certificates', to: '/certificates' },
+  { label: 'Play', to: '/play' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -40,14 +41,28 @@ function MoonIcon() {
 export default function Navbar({ theme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const progressRef = useRef(null)
   const isDark = theme === 'dark'
 
-  // Hairline divider only once the page starts scrolling.
+  // Hairline divider once scrolling starts, plus a thin reading-progress line.
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 6)
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 6)
+
+      const bar = progressRef.current
+      if (!bar) return
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
+      bar.style.transform = `scaleX(${progress})`
+    }
+
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -105,6 +120,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           </button>
         </div>
       </div>
+
+      <span className="nav__progress" ref={progressRef} aria-hidden="true" />
+
+      <div
+        className={`nav__scrim ${isOpen ? 'is-open' : ''}`}
+        onClick={() => setIsOpen(false)}
+        aria-hidden="true"
+      />
 
       <div className="nav__mobile" aria-hidden={!isOpen}>
         <nav className="nav__mobile-links" aria-label="Mobile">

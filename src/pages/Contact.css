@@ -29,6 +29,11 @@
   font-weight: 500;
   color: var(--text-2);
   letter-spacing: 0;
+  transition: color var(--dur) var(--ease);
+}
+
+.field:focus-within label {
+  color: var(--text);
 }
 
 .field input,
@@ -46,7 +51,8 @@
   transition:
     border-color var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .field input::placeholder,
@@ -63,6 +69,7 @@
 .field textarea:focus {
   border-color: var(--focus-border);
   box-shadow: 0 0 0 3px var(--focus);
+  transform: translateY(-1px);
 }
 
 .field textarea {

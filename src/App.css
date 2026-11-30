@@ -1,4 +1,18 @@
 /* Global page chrome that isn't tied to a single page */
+.route-view {
+  animation: route-in 420ms var(--ease) both;
+}
+
+.route-loading {
+  min-height: 55vh;
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
 }
