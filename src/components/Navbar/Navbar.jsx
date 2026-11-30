@@ -1,92 +1,126 @@
-import { useState, useEffect } from 'react'
-import { NavLink, Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import './Navbar.css'
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Résumé', to: '/resume' },
   { label: 'Certificates', to: '/certificates' },
-  { label: 'Contact', to: '/contact', isButton: true },
+  { label: 'Contact', to: '/contact' },
 ]
+
+function SunIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.7" />
+      <path
+        d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M20.1 14.6A8.4 8.4 0 0 1 9.4 3.9a8.4 8.4 0 1 0 10.7 10.7Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const isDark = theme === 'dark'
 
+  // Hairline divider only once the page starts scrolling.
   useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 6)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) return
     const onResize = () => {
-      if (window.innerWidth > 768) setIsOpen(false)
+      if (window.innerWidth > 720) setIsOpen(false)
     }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
-  }, [])
+  }, [isOpen])
 
   return (
-    <header className="navbar-wrap">
-      <div className="navbar navbar--pill">
-        <Link to="/" className="navbar__brand" onClick={() => setIsOpen(false)}>
-          <span className="navbar__logo">LJB</span>
+    <header className={`nav ${isScrolled ? 'nav--scrolled' : ''} ${isOpen ? 'nav--open' : ''}`}>
+      <div className="nav__inner">
+        <Link to="/" className="nav__brand" onClick={() => setIsOpen(false)}>
+          <span className="nav__mark" aria-hidden="true">
+            L
+          </span>
+          <span className="nav__name">Laurence Balon</span>
         </Link>
 
-        <nav className={`navbar__links ${isOpen ? 'navbar__links--open' : ''}`} aria-label="Primary">
-          {NAV_LINKS.map((link) =>
-            link.isButton ? (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className="navbar__btn-contact"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </NavLink>
-            ) : (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) => `navbar__link ${isActive ? 'navbar__link--active' : ''}`}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </NavLink>
-            )
-          )}
-
-          <button
-            type="button"
-            className="navbar__theme-btn navbar__theme-btn--inside"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-          >
-            <span aria-hidden="true">{isDark ? '☀' : '☾'}</span>
-          </button>
+        <nav className="nav__links" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) => `nav__link ${isActive ? 'nav__link--active' : ''}`}
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="navbar__actions">
+        <div className="nav__actions">
           <button
             type="button"
-            className="navbar__theme-btn"
+            className="icon-btn"
             onClick={onToggleTheme}
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+            title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
           >
-            <span aria-hidden="true">{isDark ? '☀' : '☾'}</span>
-            <span className="navbar__theme-label">{isDark ? 'Light' : 'Dark'}</span>
+            {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
 
           <button
             type="button"
-            className={`navbar__hamburger ${isOpen ? 'navbar__hamburger--open' : ''}`}
+            className={`nav__menu ${isOpen ? 'is-open' : ''}`}
             onClick={() => setIsOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
           >
             <span />
             <span />
-            <span />
           </button>
         </div>
+      </div>
+
+      <div className="nav__mobile" aria-hidden={!isOpen}>
+        <nav className="nav__mobile-links" aria-label="Mobile">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              tabIndex={isOpen ? 0 : -1}
+              className={({ isActive }) => `nav__mobile-link ${isActive ? 'is-active' : ''}`}
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   )
