@@ -14,3 +14,12 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Contact form
+
+`/contact` uses `VITE_CONTACT_ENDPOINT` for submissions. When the variable is set, the form
+POSTs JSON to that URL and shows an inline success or error message. When it is empty, the form
+opens the visitor's mail client with the message pre-filled instead of pretending a backend
+received it.
+
+Copy `.env.example` to `.env.local` and set the endpoint to enable real delivery.

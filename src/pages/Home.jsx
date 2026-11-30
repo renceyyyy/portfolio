@@ -1,70 +1,182 @@
 import { Link } from 'react-router-dom'
-import SkillsMarquee from '../components/SkillsMarquee/SkillsMarquee.jsx'
+import { projects } from '../data/projects.js'
+import Skills from '../components/Skills/Skills.jsx'
 import './Home.css'
 
+const CONTACT_DETAILS = [
+  {
+    label: 'Email',
+    value: 'laurence2314balon@gmail.com',
+    href: 'mailto:laurence2314balon@gmail.com',
+  },
+  {
+    label: 'GitHub',
+    value: '@renceyyyy',
+    href: 'https://github.com/renceyyyy',
+  },
+  {
+    label: 'Phone',
+    value: '0950 466 0991',
+    href: 'tel:09504660991',
+  },
+  {
+    label: 'Location',
+    value: 'Blk 21 Lot 6, Emerald St., Juana 1, Binan, Laguna',
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Laurence James Balon',
+    href: 'https://www.linkedin.com/in/laurence-james-balon-655218276/',
+  },
+  {
+    label: 'Facebook',
+    value: 'laurence.balon.31',
+    href: 'https://www.facebook.com/laurence.balon.31',
+  },
+]
+
 export default function Home() {
-  const profileSrc = '/picture.jpg'
+  const selected = projects.slice(0, 3)
 
   return (
-    <div className="fb-profile">
-      {/* Cover Photo - like Facebook */}
-      <div className="fb-cover" role="img" aria-label="Cover photo" />
-
-      {/* Header: Avatar + Name overlapping cover */}
-      <div className="fb-header">
-        <div className="fb-avatar-wrap">
-          <img
-            className="fb-avatar"
-            src={profileSrc}
-            alt="Profile"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none'
-              const ph = e.currentTarget.nextElementSibling
-              if (ph) ph.style.display = 'grid'
-            }}
-          />
-          <div className="fb-avatar-placeholder" style={{ display: 'none' }}>
-            👤
+    <div className="home">
+      <div className="container">
+        {/* Hero */}
+        <section className="hero">
+          <div className="hero__top" data-reveal>
+            <span className="hero__avatar">
+              <span className="hero__avatar-fallback" aria-hidden="true">
+                LB
+              </span>
+              <img
+                src="/picture.jpg"
+                alt="Portrait of Laurence James Balon"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none'
+                }}
+              />
+            </span>
+            <span className="status">
+              <span className="status__dot" aria-hidden="true" />
+              Open to collaboration
+            </span>
           </div>
-        </div>
 
-        <div className="fb-info">
-          <h1>Laurence James Balon</h1>
-          <p className="fb-info__subtitle">IT Student • Laguna, Philippines • Available for collaboration</p>
-          <div className="fb-meta">
+          <h1 className="hero__title" data-reveal style={{ '--delay': 1 }}>
+            Laurence James S. Balon
+          </h1>
+
+          <p className="hero__lede" data-reveal style={{ '--delay': 2 }}>
+            Full-stack developer and IT student based in Laguna, Philippines. I build calm,
+            considered web experiences — dashboards, systems, and interfaces that get out of the
+            way.
+          </p>
+
+          <div className="hero__actions" data-reveal style={{ '--delay': 3 }}>
+            <Link to="/contact" className="btn btn--primary">
+              Get in touch
+            </Link>
+            <Link to="/projects" className="btn btn--ghost">
+              View projects <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className="fb-actions">
-            <Link to="/contact" className="fb-btn fb-btn--primary">✉ Contact</Link>
-            <Link to="/projects" className="fb-btn fb-btn--secondary">▦ View Projects</Link>
+        </section>
+
+        {/* About */}
+        <section className="block" data-reveal>
+          <h2 className="eyebrow block__label">About</h2>
+          <div className="block__body">
+            <p>
+              Hi, I&apos;m Laurence — welcome to my personal site. I care about the small details
+              that make software feel calm, quick, and dependable, and I&apos;m happiest when
+              I&apos;m solving a technical problem or learning a new tool.
+            </p>
+            <p>
+              As a student I&apos;ve built systems with Laravel, PHP, MySQL, and React — from a
+              sales and POS module to a barangay management platform. I&apos;m looking for
+              opportunities to learn from experienced teams and ship work that matters.
+            </p>
+            <Link to="/resume" className="more-link">
+              View full résumé <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        </div>
-      </div>
+        </section>
 
+        {/* Toolkit */}
+        <section className="block" data-reveal>
+          <h2 className="eyebrow block__label">TechStack</h2>
+          <div className="block__body">
+            <Skills />
+          </div>
+        </section>
 
+        {/* Selected work */}
+        <section className="block" data-reveal>
+          <h2 className="eyebrow block__label">Selected work</h2>
+          <div className="block__body">
+            <div className="work-list">
+              {selected.map((project) => (
+                <Link to="/projects" key={project.id} className="work">
+                  <span className="work__thumb" aria-hidden="true">
+                    {project.image && <img src={project.image} alt="" loading="lazy" />}
+                  </span>
+                  <span className="work__main">
+                    <span className="work__title">{project.title}</span>
+                    <span className="work__desc">{project.description}</span>
+                  </span>
+                  <span className="work__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <Link to="/projects" className="more-link">
+              All projects <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
 
-      {/* Content */}
-      <div className="fb-content">
-        <div className="fb-card">
-          <h3>Intro</h3>
-          <p style={{ marginTop: 12 }}>
-            📍 Laguna, Philippines<br />
-            🔗 <a href="https://github.com/renceyyyy" target="_blank" rel="noreferrer" style={{ color: '#0866ff', textDecoration: 'none', fontWeight: 600 }}>github.com/renceyyyy</a><br />
-            📘 <a href="https://www.facebook.com/laurence.balon.31" target="_blank" rel="noreferrer" style={{ color: '#0866ff', textDecoration: 'none', fontWeight: 600 }}>facebook.com/laurence.balon.31</a><br />
-            💼 <a href="https://www.linkedin.com/in/laurence-james-balon-655218276/" target="_blank" rel="noreferrer" style={{ color: '#0866ff', textDecoration: 'none', fontWeight: 600 }}>linkedin.com/in/laurence-james-balon-655218276</a><br />
-            📞 <a href="tel:09504660991" style={{ color: '#0866ff', textDecoration: 'none', fontWeight: 600 }}>09504660991</a><br />
-          </p>
-        </div>
+        {/* Contact details */}
+        <section className="block" data-reveal>
+          <h2 className="eyebrow block__label">Contact</h2>
+          <div className="block__body">
+            <div className="link-list">
+              {CONTACT_DETAILS.map((detail) => {
+                const content = (
+                  <>
+                    <span className="link-row__label">{detail.label}</span>
+                    <span className="link-row__value">
+                      {detail.value}
+                      {detail.href && <span aria-hidden="true">↗</span>}
+                    </span>
+                  </>
+                )
 
-        <div className="fb-card">
-          <h3>About me</h3>
-          <p>
-            Hi, I&apos;m Laurence — welcome to my personal site. I am passionate about learning new tools, solving technical problems, and improving my understanding of how modern systems and applications work. As a student, I aim to gain hands-on experience, improve my coding abilities, and prepare myself for a future career in the IT industry. I am committed to developing both my technical skills and my ability to work effectively in teams.
-          </p>
-          <p style={{ marginTop: 12 }}>
-            This site is where I share my projects, certificates, and a bit about who I am. Feel free to browse around, and don&apos;t hesitate to reach out through the contact page if you&apos;d like to connect or collaborate.
-          </p>
-          <SkillsMarquee />
-        </div>
+                if (!detail.href) {
+                  return (
+                    <div key={detail.label} className="link-row link-row--static">
+                      {content}
+                    </div>
+                  )
+                }
+
+                const isExternal = !detail.href.startsWith('mailto:') && !detail.href.startsWith('tel:')
+
+                return (
+                  <a
+                    key={detail.label}
+                    className="link-row"
+                    href={detail.href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                  >
+                    {content}
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   )
