@@ -6,10 +6,12 @@ import './Resume.css'
 export default function Resume() {
   return (
     <section className="page container resume">
-      <header className="page-head">
-        <p className="eyebrow">Résumé</p>
-        <h1>Experience &amp; background</h1>
-        <div className="resume__contact">
+      <header className="page-head" data-reveal>
+        <p className="eyebrow" data-stagger>
+          Résumé
+        </p>
+        <h1 data-stagger>Experience &amp; background</h1>
+        <div className="resume__contact" data-stagger>
           <span>Laurence James S. Balon</span>
           <span aria-hidden="true">·</span>
           <a href="mailto:laurence2314balon@gmail.com">laurence2314balon@gmail.com</a>
@@ -51,13 +53,17 @@ export default function Resume() {
 
               <ul className="entry__bullets">
                 {job.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
+                  <li key={bullet} data-stagger>
+                    {bullet}
+                  </li>
                 ))}
               </ul>
 
               <div className="entry__tags">
                 {job.stack.map((tech) => (
-                  <span key={tech}>{tech}</span>
+                  <span key={tech} data-stagger>
+                    {tech}
+                  </span>
                 ))}
               </div>
 

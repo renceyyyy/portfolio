@@ -15,10 +15,12 @@ export default function Certificates() {
 
   return (
     <section className="page container">
-      <header className="page-head">
-        <p className="eyebrow">Learning</p>
-        <h1>Certificates</h1>
-        <p>
+      <header className="page-head" data-reveal>
+        <p className="eyebrow" data-stagger>
+          Learning
+        </p>
+        <h1 data-stagger>Certificates</h1>
+        <p data-stagger>
           Courses and certifications I&apos;ve completed along the way — a record of the things
           I&apos;ve been studying in networking, security, and software.
         </p>
@@ -40,7 +42,7 @@ export default function Certificates() {
               disabled={!cert.image}
             >
               {cert.image ? (
-                <img src={cert.image} alt="" loading="lazy" />
+                <img src={cert.image} alt="" loading="lazy" decoding="async" />
               ) : (
                 <span className="cert__placeholder">No image yet</span>
               )}
@@ -60,9 +62,15 @@ export default function Certificates() {
             <button className="lightbox__close" onClick={() => setLightbox(null)} aria-label="Close">
               ×
             </button>
-            <img className="lightbox__img" src={lightbox.src} alt={lightbox.title} />
+            <img
+              key={lightbox.src}
+              className="lightbox__img"
+              src={lightbox.src}
+              alt={lightbox.title}
+            />
             <div className="lightbox__bar">
               <span className="lightbox__counter">{lightbox.title}</span>
+              <span className="lightbox__hint">Esc to close</span>
             </div>
           </div>
         </div>

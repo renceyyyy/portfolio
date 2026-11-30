@@ -47,6 +47,30 @@
   object-position: top center;
 }
 
+.hero__avatar {
+  animation: avatar-halo 3.8s ease-out infinite;
+  animation-delay: 900ms;
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .hero__avatar {
+    animation: none;
+  }
+}
+
+@keyframes avatar-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  35% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--text-3) 22%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
 .status {
   display: inline-flex;
   align-items: center;
@@ -81,6 +105,10 @@
   line-height: 1.03;
   letter-spacing: -0.045em;
   font-weight: 600;
+}
+
+.hero__word {
+  display: inline-block;
 }
 
 .hero__lede {
@@ -151,6 +179,11 @@
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+  transition: transform 240ms var(--ease);
+}
+
+.work:hover .work__main {
+  transform: translateX(3px);
 }
 
 .work__title {

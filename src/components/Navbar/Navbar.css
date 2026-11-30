@@ -16,6 +16,20 @@
   border-bottom-color: var(--border);
 }
 
+.nav__progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  opacity: 0.3;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 100ms linear;
+  pointer-events: none;
+}
+
 .nav__inner {
   display: flex;
   align-items: center;
@@ -56,6 +70,13 @@
 .nav__brand:hover .nav__mark {
   border-color: var(--text-3);
   background: var(--hover);
+  animation: mark-tilt 420ms var(--ease);
+}
+
+@keyframes mark-tilt {
+  50% {
+    transform: rotate(-10deg) scale(1.06);
+  }
 }
 
 .nav__name {
@@ -106,6 +127,14 @@
   border-radius: 2px;
   background: var(--text);
   opacity: 0.4;
+  transform-origin: left center;
+  animation: underline-grow 320ms var(--ease);
+}
+
+@keyframes underline-grow {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* Actions */
@@ -130,7 +159,8 @@
   transition:
     color var(--dur) var(--ease),
     border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
+    background-color var(--dur) var(--ease),
+    transform 240ms var(--ease-spring);
 }
 
 .icon-btn:hover {
@@ -140,7 +170,7 @@
 }
 
 .icon-btn:active {
-  transform: scale(0.94);
+  transform: scale(0.88);
 }
 
 /* Mobile toggle */
@@ -154,6 +184,11 @@
   border-radius: var(--radius);
   background: transparent;
   cursor: pointer;
+  transition: transform 240ms var(--ease-spring);
+}
+
+.nav__menu:active {
+  transform: scale(0.88);
 }
 
 .nav__menu span {
@@ -185,20 +220,40 @@
 }
 
 /* Mobile panel */
+.nav__scrim {
+  position: fixed;
+  inset: 56px 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  background: rgba(10, 10, 10, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 260ms var(--ease),
+    visibility 260ms;
+}
+
+.nav--open .nav__scrim {
+  opacity: 1;
+  visibility: visible;
+}
+
 .nav__mobile {
   position: fixed;
   top: 56px;
   right: 0;
   left: 0;
+  z-index: 1;
   padding: 8px 16px 16px;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
   visibility: hidden;
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-10px);
   transition:
     opacity 200ms var(--ease),
-    transform 200ms var(--ease),
+    transform 380ms var(--ease-spring),
     visibility 200ms;
 }
 
@@ -232,6 +287,20 @@
 .nav__mobile-link.is-active {
   color: var(--text);
   font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (min-width: 721px) {
+  .nav__scrim {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {

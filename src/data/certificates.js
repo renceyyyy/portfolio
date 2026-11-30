@@ -5,39 +5,39 @@ export const certificates = [
     id: 1,
     title: 'JavaScript Essentials 1',
   
-    image: '/certificates/cert1.png',
+    image: '/certificates/cert1.webp',
     tags: ['Certificate'],
   },
   {
     id: 2,
     title: 'Network Addressing and Basic Troubleshooting',
 
-    image: '/certificates/cert2.png',
+    image: '/certificates/cert2.webp',
     tags: ['Certificate'],
   },
   {
     id: 3,
     title: 'Endpoint Security',
-    image: '/certificates/cert3.png',
+    image: '/certificates/cert3.webp',
     tags: ['Certificate'],
   },
   {
     id: 4,
     title: 'Introduction to Cybersecurity',
-    image: '/certificates/cert4.png',
+    image: '/certificates/cert4.webp',
     tags: ['Certificate'],
   },
   {
     id: 5,
     title: 'Digital Awareness',
-    image: '/certificates/cert5.png',
+    image: '/certificates/cert5.webp',
     tags: ['Certificate'],
   },
   {
     id: 6,
     title: 'Introduction to Greenhouse Gas Accounting for IT',
     date: '2024',
-    image: '/certificates/cert6.png',
+    image: '/certificates/cert6.webp',
     tags: ['Certificate'],
   },
 ]
