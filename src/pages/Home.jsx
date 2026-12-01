@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { projects } from '../data/projects.js'
 import Skills from '../components/Skills/Skills.jsx'
+import CursorMascot from '../components/CursorMascot/CursorMascot.jsx'
 import './Home.css'
 
 const HERO_WORDS = 'Laurence James S. Balon'.split(' ')
@@ -45,49 +46,55 @@ export default function Home() {
       <div className="container">
         {/* Hero */}
         <section className="hero">
-          <div className="hero__top" data-reveal>
-            <span className="hero__avatar">
-              <span className="hero__avatar-fallback" aria-hidden="true">
-                LB
+          <div className="hero__content">
+            <div className="hero__top" data-reveal>
+              <span className="hero__avatar">
+                <span className="hero__avatar-fallback" aria-hidden="true">
+                  LB
+                </span>
+                <img
+                  src="/picture.webp"
+                  alt="Portrait of Laurence James Balon"
+                  decoding="async"
+                  fetchPriority="high"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                  }}
+                />
               </span>
-              <img
-                src="/picture.webp"
-                alt="Portrait of Laurence James Balon"
-                decoding="async"
-                fetchPriority="high"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                }}
-              />
-            </span>
-            <span className="status">
-              <span className="status__dot" aria-hidden="true" />
-              Open to collaboration
-            </span>
+              <span className="status">
+                <span className="status__dot" aria-hidden="true" />
+                Open to collaboration
+              </span>
+            </div>
+
+            <h1 className="hero__title" data-reveal style={{ '--delay': 1 }}>
+              {HERO_WORDS.map((word, index) => (
+                <span className="hero__word" key={`${word}-${index}`} data-stagger>
+                  {word}
+                  {index < HERO_WORDS.length - 1 ? '\u00a0' : ''}
+                </span>
+              ))}
+            </h1>
+
+            <p className="hero__lede" data-reveal style={{ '--delay': 2 }}>
+              Full-stack developer and IT student based in Laguna, Philippines. I build calm,
+              considered web experiences — dashboards, systems, and interfaces that get out of the
+              way.
+            </p>
+
+            <div className="hero__actions" data-reveal style={{ '--delay': 3 }}>
+              <Link to="/contact" className="btn btn--primary">
+                Get in touch
+              </Link>
+              <Link to="/projects" className="btn btn--ghost">
+                View projects <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
-          <h1 className="hero__title" data-reveal style={{ '--delay': 1 }}>
-            {HERO_WORDS.map((word, index) => (
-              <span className="hero__word" key={`${word}-${index}`} data-stagger>
-                {word}
-                {index < HERO_WORDS.length - 1 ? '\u00a0' : ''}
-              </span>
-            ))}
-          </h1>
-
-          <p className="hero__lede" data-reveal style={{ '--delay': 2 }}>
-            Full-stack developer and IT student based in Laguna, Philippines. I build calm,
-            considered web experiences — dashboards, systems, and interfaces that get out of the
-            way.
-          </p>
-
-          <div className="hero__actions" data-reveal style={{ '--delay': 3 }}>
-            <Link to="/contact" className="btn btn--primary">
-              Get in touch
-            </Link>
-            <Link to="/projects" className="btn btn--ghost">
-              View projects <span aria-hidden="true">→</span>
-            </Link>
+          <div className="hero__mascot" data-reveal style={{ '--delay': 2 }}>
+            <CursorMascot inline size="clamp(112px, 15vw, 168px)" deadZone={100} />
           </div>
         </section>
 

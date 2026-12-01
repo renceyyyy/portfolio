@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cursor-following character — demo</title>
+
+    <!-- Preload both sheets so direction changes and boops are instant. -->
+    <link
+      rel="preload"
+      href="./beru-directions.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link
+      rel="preload"
+      href="./beru-reactions.webp"
+      as="image"
+      type="image/webp"
+    />
+
+    <link rel="stylesheet" href="./cursor-character.css" />
+
+    <style>
+      :root {
+        --ink: #191823;
+        --muted: #6d6a7b;
+        --paper: #f7f5f2;
+        --card: rgba(255, 255, 255, 0.72);
+        --line: rgba(25, 24, 35, 0.12);
+        --accent: #6f5bd6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(111, 91, 214, 0.09), transparent 32rem),
+          radial-gradient(circle at 88% 78%, rgba(206, 164, 90, 0.1), transparent 28rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      .page {
+        width: min(760px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 72px 0 120px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 12ch;
+        margin: 0;
+        font-size: clamp(2.2rem, 8vw, 4.4rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      .lede {
+        max-width: 56ch;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .demo-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 28px;
+        margin: 56px 0;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 24px 80px rgba(25, 24, 35, 0.06);
+        backdrop-filter: blur(10px);
+      }
+
+      .demo-card h2 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .demo-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .demo-card__sprite {
+        display: grid;
+        place-items: center;
+        width: 190px;
+        height: 190px;
+        border: 1px dashed rgba(111, 91, 214, 0.35);
+        border-radius: 50%;
+        background: rgba(111, 91, 214, 0.05);
+      }
+
+      .notes {
+        margin-top: 40px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+
+      .notes h2 {
+        margin: 0 0 12px;
+        font-size: 1rem;
+      }
+
+      .notes ul {
+        margin: 0;
+        padding-left: 1.2em;
+        color: var(--muted);
+      }
+
+      .notes li + li {
+        margin-top: 6px;
+      }
+
+      code {
+        padding: 0.12em 0.38em;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: rgba(25, 24, 35, 0.045);
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 0.86em;
+      }
+
+      .spacer {
+        height: 38vh;
+      }
+
+      @media (max-width: 600px) {
+        .page {
+          padding-top: 44px;
+        }
+
+        .demo-card {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+
+        .demo-card__sprite {
+          width: 160px;
+          height: 160px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <p class="eyebrow">Vanilla HTML + CSS + JS</p>
+      <h1>Cursor-following character</h1>
+      <p class="lede">
+        Move your pointer around the page. Click, tap, or focus the character and
+        press Enter or Space to boop. Leave it alone for three seconds and it
+        settles back on the center frame.
+      </p>
+
+      <section class="demo-card" aria-labelledby="inline-title">
+        <div>
+          <h2 id="inline-title">Inline example</h2>
+          <p>
+            The same component embedded in a section. Set
+            <code>--char-size</code> to resize it.
+          </p>
+        </div>
+
+        <div class="demo-card__sprite">
+          <!-- Inline: no char--fixed class. -->
+          <div
+            class="char char--inline"
+            data-sprite="./beru-directions.webp"
+            data-reactions="./beru-reactions.webp"
+            data-dead-zone="90"
+            style="--char-size: 150px"
+            role="img"
+            tabindex="0"
+            aria-label="Beru, a chibi dark-purple mascot, looking around. Press Enter or Space to boop him."
+          ></div>
+        </div>
+      </section>
+
+      <div class="notes">
+        <h2>Try this</h2>
+        <ul>
+          <li>Move slowly around the dead zone to watch the center frame hold.</li>
+          <li>Scroll the page; an inline character recalculates its center.</li>
+          <li>Use only the keyboard after focusing the character.</li>
+          <li>Turn on “reduce motion” in your OS to remove the pop and bounce.</li>
+        </ul>
+      </div>
+
+      <div class="spacer" aria-hidden="true"></div>
+    </main>
+
+    <!--
+      Floating mascot.
+      Remove the char--fixed class to make it inline instead.
+      The sprite path is relative to this HTML file.
+    -->
+    <div
+      class="char char--fixed"
+      data-sprite="./beru-directions.webp"
+      data-reactions="./beru-reactions.webp"
+      data-dead-zone="110"
+      style="--char-size: clamp(96px, 12vw, 136px)"
+      role="img"
+      tabindex="0"
+      aria-label="Beru, a chibi dark-purple mascot, who turns to follow your pointer. Press Enter or Space to boop him."
+    ></div>
+
+    <script src="./cursor-character.js" defer></script>
+  </body>
+</html>
