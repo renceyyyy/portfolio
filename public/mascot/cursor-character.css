@@ -1,0 +1,156 @@
+/* ============================================================
+   Cursor-following character
+   ------------------------------------------------------------
+   The sprite sheet is one image containing a 3 x 3 grid of
+   equal cells. Instead of cutting it into nine files, this
+   component scales the image to 300% x 300% and moves the
+   background-position to reveal exactly one cell.
+
+   Markup:
+     <div class="char" data-sprite="/mascot/sprite.webp"></div>
+
+   The JavaScript sets background-image from data-sprite and
+   changes background-position when the direction changes.
+
+   Size: change --char-size (on .char or inline) to resize.
+   ============================================================ */
+
+.char {
+  /* One value controls the whole component. Override it inline
+     for individual characters, e.g. style="--char-size: 160px". */
+  --char-size: 128px;
+
+  /* Direction-aware nudge, set by JavaScript before each turn.
+     Keeping these as custom properties lets the keyframes stay
+     tiny and lets you change the distance in one place. */
+  --char-pop-x: 0px;
+  --char-pop-y: 0px;
+  --char-pop-scale: 1.035;
+
+  /* Explicit dimensions prevent layout shift before the WebP
+     finishes loading. The element is always square. */
+  width: var(--char-size);
+  height: var(--char-size);
+  flex: 0 0 auto;
+  display: inline-block;
+  vertical-align: middle;
+
+  /* The sheet is 3 x 3, so each cell occupies one third. */
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 50% 50%; /* center cell (row 2, column 2) */
+  background-color: transparent;
+
+  /* Origin near the feet makes squash-and-bounce feel grounded. */
+  transform-origin: 50% 88%;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* taps still scroll the page normally */
+}
+
+/* Focus ring for keyboard users. Override --char-focus to match
+   your page's palette. */
+.char:focus-visible {
+  outline: 2px solid var(--char-focus, #7c6cff);
+  outline-offset: 4px;
+  border-radius: 18%;
+}
+
+/* ------- Fixed floating mascot (bottom-right) ------- */
+.char--fixed {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
+}
+
+/* ------- Inline mascot inside a section ------- */
+.char--inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   Frame-change pop
+   ------------------------------------------------------------
+   This is deliberately a sharp transform pop, not a crossfade.
+   The background-position still switches instantly, so the
+   character never appears to slide across the sheet.
+   ============================================================ */
+.char.is-turning {
+  animation: char-turn 170ms cubic-bezier(0.2, 0.9, 0.24, 1);
+}
+
+@keyframes char-turn {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  42% {
+    transform: translate(var(--char-pop-x), var(--char-pop-y))
+      scale(var(--char-pop-scale));
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+/* ============================================================
+   Boop: quick squash, hop, and settle
+   ============================================================ */
+.char.is-booped {
+  animation: char-boop 560ms cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+@keyframes char-boop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  16% {
+    transform: translateY(0) scale(1.12, 0.84);
+  }
+  36% {
+    transform: translateY(-8px) scale(0.9, 1.1);
+  }
+  58% {
+    transform: translateY(1px) scale(1.05, 0.95);
+  }
+  76% {
+    transform: translateY(-2px) scale(0.98, 1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   Accessibility: no bounce, no nudges, no frame transition.
+   The frame still changes; it simply snaps without motion.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .char,
+  .char.is-turning,
+  .char.is-booped {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Small screens: keep the floating mascot out of the way.
+   Remove this block if you want it larger on phones. */
+@media (max-width: 640px) {
+  .char--fixed {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .char--fixed {
+    display: none;
+  }
+}

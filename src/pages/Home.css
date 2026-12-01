@@ -4,8 +4,33 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  max-width: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  max-width: 880px;
   padding: 72px 0 80px;
+}
+
+.hero__content {
+  min-width: 0;
+}
+
+.hero__mascot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__mascot .char {
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.18));
+}
+
+[data-theme='dark'] .hero__mascot .char {
+  filter:
+    drop-shadow(0 0 20px rgba(255, 255, 255, 0.08))
+    drop-shadow(0 16px 26px rgba(0, 0, 0, 0.5));
 }
 
 .hero__top {
@@ -386,6 +411,17 @@
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero__mascot {
+    justify-self: end;
+  }
+}
+
 @media (max-width: 720px) {
   .hero {
     padding: 48px 0 56px;
