@@ -23,3 +23,18 @@ opens the visitor's mail client with the message pre-filled instead of pretendin
 received it.
 
 Copy `.env.example` to `.env.local` and set the endpoint to enable real delivery.
+
+## Analytics
+
+The site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) via
+`@vercel/analytics`. It is injected by `<Analytics />` in `src/main.jsx` and only sends data on
+deployments hosted by Vercel.
+
+To start collecting data:
+
+1. Open the project in the [Vercel dashboard](https://vercel.com/dashboard).
+2. Go to **Analytics** and click **Enable**.
+3. Redeploy the site.
+
+Visitor counts, page views, top pages, referrers, countries, and devices then appear under the
+project's **Analytics** tab.
