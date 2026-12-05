@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
+import Footer from './components/Footer/Footer.jsx'
 import AmbientBackground from './components/AmbientBackground/AmbientBackground.jsx'
 import { useTheme } from './hooks/useTheme.js'
 import { useReveal } from './hooks/useReveal.js'
@@ -37,17 +38,7 @@ function App() {
         </Suspense>
       </main>
 
-      <footer className="site-footer">
-        <div className="site-footer__inner">
-          <span>© {new Date().getFullYear()} Laurence James S. Balon</span>
-          <span className="site-footer__links">
-            <a href="https://github.com/renceyyyy" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href="mailto:laurence2314balon@gmail.com">Email</a>
-          </span>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }

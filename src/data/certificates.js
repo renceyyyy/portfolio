@@ -29,8 +29,8 @@ export const certificates = [
   },
   {
     id: 5,
-    title: 'Digital Awareness',
-    image: '/certificates/cert5.webp',
+    title: 'Real World Manual Testing Scenarios',
+    image: '/certificates/realworldmanualtestingcertificate.png',
     tags: ['Certificate'],
   },
   {
