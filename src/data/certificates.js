@@ -17,8 +17,8 @@ export const certificates = [
   },
   {
     id: 3,
-    title: 'Endpoint Security',
-    image: '/certificates/cert3.webp',
+    title: 'Test Design Techniques - Complete Basics',
+    image: '/certificates/testdesign.png',
     tags: ['Certificate'],
   },
   {
@@ -35,9 +35,9 @@ export const certificates = [
   },
   {
     id: 6,
-    title: 'Introduction to Greenhouse Gas Accounting for IT',
+    title: 'Writing Test Cases & Bug Reports ',
     date: '2024',
-    image: '/certificates/cert6.webp',
+    image: '/certificates/testcases.png',
     tags: ['Certificate'],
   },
 ]
